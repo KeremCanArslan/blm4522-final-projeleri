@@ -1,0 +1,8 @@
+.DS_Store
+# Yedek dosyalari repoya yuklenmez (cok buyuk ve gecici)
+proje2/yedekler/
+*.dump
+*.tar.gz
+# Python sanal ortamlari
+venv/
+__pycache__/
