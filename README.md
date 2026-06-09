@@ -10,9 +10,9 @@ Platform: PostgreSQL 16
 
 ## Video Linkleri
 
-Proje 2: (eklenecek)
-Proje 4: (eklenecek)
-Proje 5: (eklenecek)
+Proje 2: https://youtu.be/84x5exAyHHo
+Proje 4: https://www.youtube.com/watch?v=5lANkfSdW3s
+Proje 5: https://www.youtube.com/watch?v=WkMynsFM13Y
 
 ## Icerik
 
