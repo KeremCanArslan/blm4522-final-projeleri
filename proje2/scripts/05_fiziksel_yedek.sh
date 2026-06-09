@@ -11,7 +11,7 @@ HEDEF="$YEDEK_DIR/fiziksel_${TARIH}"
 mkdir -p "$HEDEF"
 
 echo "==> Fiziksel tam yedek aliniyor (tum cluster, tar + gzip)..."
-pg_basebackup -D "$HEDEF" -Ft -z -P -X stream
+pg_basebackup -D "$HEDEF" -Ft -z -P -X stream -c fast
 
 echo ""
 echo "==> Olusan fiziksel yedek dosyalari:"

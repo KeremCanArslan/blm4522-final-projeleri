@@ -7,23 +7,23 @@ STANDBY="$BASE/standby"
 PPORT=5433   # ana
 SPORT=5434   # yedek
 
-echo "==> [1] FELAKET: Ana sunucu (port $PPORT) cokuyor / durduruluyor..."
+echo "==> [1] FELAKET: Ana sunucu (port $PPORT) durduruluyor..."
 pg_ctl -D "$PRIMARY" stop -m fast
 sleep 1
-echo "    Ana sunucuya baglanma denemesi (basarisiz olmali):"
+echo "    Baglanti denemesi (basarisiz olmali):"
 psql -p $PPORT -d magaza_db -c "SELECT 1;" 2>&1 | head -1
 
 echo ""
-echo "==> [2] FAILOVER: Yedek sunucu ana sunucuya TERFI ettiriliyor (promote)..."
+echo "==> [2] FAILOVER: Yedek sunucu terfi ettiriliyor (promote)..."
 pg_ctl -D "$STANDBY" promote
 sleep 2
-echo "    Hala recovery modunda mi? (f = artik tam yetkili ana sunucu):"
+echo "    Recovery modunda mi? (f = artik ana sunucu):"
 psql -p $SPORT -d magaza_db -t -c "SELECT pg_is_in_recovery();"
 
 echo ""
-echo "==> [3] Terfi eden sunucu artik YAZILABILIR mi? (eskiden salt-okunurdu):"
+echo "==> [3] Terfi eden sunucu artik yazilabilir mi?"
 psql -p $SPORT -d magaza_db -c \
   "INSERT INTO urunler (urun_adi, fiyat, stok) VALUES ('FAILOVER SONRASI YAZILDI', 1.00, 1) RETURNING urun_id, urun_adi;"
 
 echo ""
-echo "FAILOVER BASARILI: Ana sunucu coktu ama yedek devraldi, hizmet kesilmedi."
+echo "FAILOVER BASARILI: Yedek devraldi, hizmet kesilmedi."

@@ -10,20 +10,20 @@ echo "==> [2] Yedek sunucudaki urun sayisi (ayni olmali):"
 psql -p $SPORT -d magaza_db -t -c "SELECT count(*) FROM urunler;"
 
 echo ""
-echo ">>> Ana sunucuya YENI bir urun ekleniyor..."
+echo ">>> Ana sunucuya yeni urun ekleniyor..."
 psql -p $PPORT -d magaza_db -c \
   "INSERT INTO urunler (urun_adi, fiyat, stok) VALUES ('CANLI REPLIKASYON URUNU', 999.99, 42);"
 sleep 1
 
-echo "==> [3] Aynı kayit yedek sunucuda otomatik olusmus mu?"
+echo "==> [3] Yedekte otomatik olustu mu?"
 psql -p $SPORT -d magaza_db -c \
   "SELECT urun_id, urun_adi, fiyat, stok FROM urunler WHERE urun_adi = 'CANLI REPLIKASYON URUNU';"
 
 echo ""
-echo ">>> Yedek sunucu SALT-OKUNUR mu? Yazma deneniyor (HATA vermeli):"
+echo ">>> Yedek salt-okunur mu? Yazma deneniyor (HATA bekleniyor):"
 psql -p $SPORT -d magaza_db -c "INSERT INTO urunler (urun_adi) VALUES ('olmaz');" 2>&1 | head -2
 
 echo ""
-echo "==> [4] Ana sunucuda replikasyon durumu (kim baglanmis, ne kadar gecikme):"
+echo "==> [4] Replikasyon durumu (gecikme):"
 psql -p $PPORT -d magaza_db -x -c \
   "SELECT client_addr, state, sync_state, sent_lsn, replay_lsn FROM pg_stat_replication;"

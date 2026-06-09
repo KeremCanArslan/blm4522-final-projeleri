@@ -7,14 +7,14 @@ BASE="$HOME/blm4522_repl_demo"
 PRIMARY="$BASE/primary"
 PORT=5433
 
-echo "==> [0] Onceki demo varsa temizleniyor..."
+echo "==> [0] Onceki demo temizleniyor..."
 pg_ctl -D "$PRIMARY" stop -m immediate 2>/dev/null || true
 rm -rf "$PRIMARY"; mkdir -p "$PRIMARY"
 
-echo "==> [1] Ana sunucu initdb ile olusturuluyor (auth=trust)..."
+echo "==> [1] Ana sunucu olusturuluyor (initdb)..."
 initdb -D "$PRIMARY" -A trust -U "$USER" >/dev/null
 
-echo "==> [2] Replikasyon ayarlari yaziliyor (port, wal_level, wal_senders)..."
+echo "==> [2] Replikasyon ayarlari yaziliyor (wal_level=replica)..."
 cat >> "$PRIMARY/postgresql.conf" <<EOF
 
 # --- Proje 4 replikasyon ayarlari ---
@@ -30,7 +30,7 @@ echo "==> [3] Ana sunucu baslatiliyor (port $PORT)..."
 pg_ctl -D "$PRIMARY" -l "$BASE/primary.log" start
 sleep 2
 
-echo "==> [4] Replikasyon kullanicisi ve ornek magaza veritabani olusturuluyor..."
+echo "==> [4] Replikasyon kullanicisi + magaza_db olusturuluyor..."
 psql -p $PORT -d postgres -q -c "CREATE ROLE replikator WITH REPLICATION LOGIN;"
 psql -p $PORT -d postgres -q -c "CREATE DATABASE magaza_db;"
 psql -p $PORT -d magaza_db -q <<SQL
@@ -47,5 +47,5 @@ FROM generate_series(1,1000) g;
 SQL
 
 echo ""
-echo "ANA SUNUCU HAZIR (port $PORT). Urun sayisi:"
+echo "ANA SUNUCU HAZIR. Urun sayisi:"
 psql -p $PORT -d magaza_db -t -c "SELECT count(*) FROM urunler;"
